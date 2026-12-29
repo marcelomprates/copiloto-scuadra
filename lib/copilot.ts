@@ -31,7 +31,7 @@ export async function route(pergunta: string, historico: Msg[]): Promise<Copilot
         system: ROUTER_SYSTEM,
         json: true,
         maxTokens: 120,
-        timeoutMs: 10000,
+        timeoutMs: 12000,
         messages: [{ role: "user", content: `${contexto ? `Conversa recente:\n${contexto}\n\n` : ""}Pergunta atual: """${pergunta}"""` }],
       });
       const parsed = JSON.parse(raw.replace(/^```json|```$/g, "").trim());

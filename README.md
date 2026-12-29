@@ -60,7 +60,7 @@ A interface usa o design system do **Scuadra Kit** (projeto de UX/UI da mesma gr
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
 - **API Routes** do Next.js (servidor Node.js) — a chave do modelo fica só no servidor
-- **Google Gemini API** (padrão, `gemini-3.8-flash`) ou **Anthropic Claude API** — trocável por variável de ambiente
+- **Google Gemini API** (padrão `gemini-3.5-flash-lite`, com `gemini-3.6-flash` de reserva) ou **Anthropic Claude API** — trocável por variável de ambiente
 - **BM25** implementado no próprio projeto (`lib/retrieval.ts`), sem banco vetorial
 - **react-markdown** para exibir as respostas
 - **Fontsource** (Fraunces e Atkinson Hyperlegible) para as fontes hospedadas no app

@@ -26,7 +26,7 @@ export function provider(): "gemini" | "anthropic" | "mock" {
 export function modelName(): string {
   switch (provider()) {
     case "gemini":
-      return process.env.GEMINI_MODEL ?? "gemini-3.8-flash";
+      return process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
     case "anthropic":
       return process.env.ANTHROPIC_MODEL ?? "claude-haiku-5-5";
     default:
@@ -44,19 +44,22 @@ export async function complete(req: LlmRequest): Promise<string> {
 // Modelo principal e reserva: se o principal estiver sobrecarregado (503), sem cota (429) ou indisponível (404),
 // a mesma pergunta vai para o modelo reserva.
 function geminiModels(): string[] {
-  const primary = process.env.GEMINI_MODEL ?? "gemini-3.8-flash";
-  const fallback = process.env.GEMINI_FALLBACK_MODEL ?? "gemini-3.5-flash-lite";
+  const primary = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
+  const fallback = process.env.GEMINI_FALLBACK_MODEL ?? "gemini-3.6-flash";
   return fallback && fallback !== primary ? [primary, fallback] : [primary];
 }
 
 async function gemini(req: LlmRequest): Promise<string> {
   let lastError: Error | undefined;
-  for (const model of geminiModels()) {
+  const models = geminiModels();
+  // O tempo total é dividido entre as tentativas, para a resposta nunca passar do limite.
+  const perAttempt = Math.floor((req.timeoutMs ?? DEFAULT_TIMEOUT_MS) / models.length);
+  for (const model of models) {
     try {
-      return await geminiWithThinking(req, model);
+      return await geminiWithThinking({ ...req, timeoutMs: perAttempt }, model);
     } catch (e) {
       lastError = e as Error;
-      if (!/Gemini (503|429|404|500)/.test(lastError.message)) throw lastError;
+      if (!/Gemini (503|429|404|500)|timeout|aborted/i.test(lastError.message)) throw lastError;
       console.error(`[copiloto] ${model} indisponível, tentando o modelo reserva:`, lastError.message.slice(0, 120));
     }
   }
