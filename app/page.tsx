@@ -231,7 +231,12 @@ export default function Home() {
                 </div>
                 {m.fontes && m.fontes.length > 0 && (
                   <details className="fontes">
-                    <summary>Fontes consultadas ({m.fontes.length})</summary>
+                    <summary>
+                      Fontes consultadas ({m.fontes.length})
+                      {m.fontes.some((f) => f.origem === "simulada") && (
+                        <span className="nota-academica">inclui dados simulados para fins acadêmicos</span>
+                      )}
+                    </summary>
                     <ol>
                       {m.fontes.map((f, i) => (
                         <li key={i}>
@@ -240,6 +245,10 @@ export default function Home() {
                         </li>
                       ))}
                     </ol>
+                    <p className="nota-fontes">
+                      Projeto acadêmico (UniFECAF). Produtos e condições comerciais vêm do conteúdo público da Scuadra; documentos com o selo
+                      &quot;dados simulados&quot; são fictícios e não refletem procedimentos reais da empresa.
+                    </p>
                   </details>
                 )}
               </div>

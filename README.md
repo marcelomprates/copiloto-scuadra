@@ -24,7 +24,7 @@ O usuário também pode escolher um agente manualmente. As conversas ficam salva
 A pasta [`kb/`](kb) tem 11 documentos em markdown, divididos pelas quatro áreas:
 
 - **Conteúdo público** (produtos, condições comerciais, prêmios, sustentabilidade) reescrito a partir de [scuadra.com.br](https://www.scuadra.com.br) e [scuadrashop.com.br](https://www.scuadrashop.com.br).
-- **Dados simulados** (POPs, políticas internas, fluxo de pedido): documentos fictícios criados para este projeto e marcados como `origem: simulada`; a resposta que usa um deles avisa no final. **Não são procedimentos oficiais da Scuadra.** Nenhum dado interno ou pessoal foi usado.
+- **Dados simulados** (POPs, políticas internas, fluxo de pedido): documentos fictícios criados para este projeto e marcados como `origem: simulada`; as fontes de cada resposta mostram o selo "dados simulados" e uma nota de projeto acadêmico. **Não são procedimentos oficiais da Scuadra.** Nenhum dado interno ou pessoal foi usado.
 
 ## Como funciona
 

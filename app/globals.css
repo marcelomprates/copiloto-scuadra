@@ -135,7 +135,10 @@ code { font-size: 13px; }
 .fontes { margin-top: 12px; font-size: 14px; color: var(--grafite); border-top: 1px solid var(--divisor); padding-top: 8px; }
 .fontes summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; color: var(--verde); font-weight: 700; }
 .fontes ol { margin: 4px 0 0; padding-left: 20px; }
-.tag { margin-left: 6px; font-size: 12px; background: var(--kraft-claro); color: var(--grafite); padding: 1px 8px; border-radius: 99px; }
+.fontes summary { gap: 8px; flex-wrap: wrap; }
+.nota-academica { font-weight: 400; font-size: 13px; color: var(--grafite); background: var(--kraft-claro); padding: 1px 8px; border-radius: 99px; }
+.nota-fontes { margin: 8px 0 0; font-size: 13px; color: var(--grafite); }
+.tag { white-space: nowrap; margin-left: 6px; font-size: 12px; background: var(--kraft-claro); color: var(--grafite); padding: 1px 8px; border-radius: 99px; }
 
 .digitando { display: flex; gap: 6px; padding: 6px 0; }
 .digitando span { width: 8px; height: 8px; border-radius: 50%; background: var(--kraft); animation: pulo 1s infinite ease-in-out; }
