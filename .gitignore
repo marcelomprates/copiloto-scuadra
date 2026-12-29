@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+lib/kb-data.json
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+.DS_Store
