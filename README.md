@@ -2,7 +2,7 @@
 
 > Projeto da disciplina **IA Generativa Aplicada ao Desenvolvimento** (UniFECAF) — "Construindo um Copiloto Corporativo com IA".
 
-**Aplicação publicada:** `https://SEU-PROJETO.vercel.app` _(substituir após o deploy)_
+**Aplicação publicada:** [copiloto-scuadra.vercel.app](https://copiloto-scuadra.vercel.app)
 
 ## Descrição
 
@@ -47,6 +47,7 @@ flowchart LR
 2. **Recuperação (RAG):** a base é quebrada em trechos por seção (`scripts/build-kb.mjs`) e indexada com **BM25**. A busca é feita primeiro na área do agente; se não houver resultado bom, na base inteira.
 3. **Geração:** o agente recebe instruções próprias, regras de segurança e os trechos numerados. A resposta cita as fontes como `[1]`, `[2]`.
 4. **Sem chave de API**, o app roda em **modo demonstração**: mostra o trecho mais relevante, sem LLM.
+5. **Resiliência:** cada chamada ao modelo tem limite de tempo. Se o modelo principal estiver sobrecarregado ou demorar, a pergunta vai para um modelo reserva; se os dois falharem, o app mostra o trecho mais relevante da base com um aviso, em vez de travar.
 
 ## Design
 
@@ -91,13 +92,19 @@ Controles implementados, relacionados ao [OWASP Top 10 for LLM Applications](htt
 
 ## Prints da aplicação
 
-| Tela inicial | Resposta com agente e fontes |
-|---|---|
-| ![Tela inicial](docs/prints/01-inicio.png) | ![Resposta](docs/prints/02-resposta.png) |
+Respostas reais do Gemini (`gemini-3.5-flash-lite`) na aplicação publicada.
 
-| Celular | Agente escolhido manualmente |
+| Tela inicial | Resposta roteada pela IA, com fontes |
 |---|---|
-| ![Celular](docs/prints/03-celular.png) | ![Agente manual](docs/prints/04-agente-manual.png) |
+| ![Tela inicial](docs/prints/01-inicio.png) | ![Resposta com fontes](docs/prints/02-resposta.png) |
+
+| Agente escolhido manualmente | Pergunta fora da base: não inventa |
+|---|---|
+| ![Agente manual](docs/prints/04-agente-manual.png) | ![Fora da base](docs/prints/05-fora-da-base.png) |
+
+| Celular |
+|---|
+| ![Celular](docs/prints/03-celular.png) |
 
 ## Como executar
 

@@ -56,5 +56,25 @@ A IA subiu o app localmente, abriu no navegador automatizado (Playwright) em tam
 - Nomes de modelos mudam rápido: foi preciso pesquisar o nome atual do modelo Gemini.
 - O roteador lexical precisou de ajuste fino (palavras de intenção), um sinal de que regra fixa não substitui o LLM; ela é só o plano B.
 - A IA não cria contas, não cadastra chaves de API e não publica sozinha: essas etapas ficam com o desenvolvedor.
+- Modelos recém-lançados podem ficar instáveis na camada gratuita (sobrecarga e demora): a aplicação precisa de plano B.
+- Sem acesso de escrita ao GitHub, cada correção da IA dependeu de um `git push` do desenvolvedor.
 
-_(Marcelo: acrescente aqui as próximas etapas — deploy, testes com o modelo real, ajustes que você pedir.)_
+### 7. Publicação e depuração em produção
+
+A publicação levou seis ciclos de "IA corrige, desenvolvedor sobe, IA testa no ar". A IA criou o repositório no GitHub pelo navegador, com a autorização do Marcelo, acompanhou cada deploy na Vercel e leu os logs de erro.
+
+| Problema encontrado | Como a IA diagnosticou | Correção |
+|---|---|---|
+| Nome do modelo Gemini desatualizado | Consultou a página oficial de modelos | Troca para um modelo estável da lista atual |
+| A Vercel não achava o repositório | Leu as requisições da página: "Bad credentials" do GitHub | Conectar o GitHub como forma de login da conta Vercel |
+| Build bloqueado pela Vercel | Mensagem de versão vulnerável do Next.js (CVE-2025-66478) | Atualização para o Next.js 16.5.3; `npm audit` com 0 vulnerabilidades |
+| Resposta lenta e com texto do raciocínio interno do modelo | Testou a pergunta no app publicado | Nível de raciocínio baixo e descarte do texto de raciocínio |
+| Modelo sobrecarregado (erro 503) e respostas que não chegavam | Logs da Vercel com o erro exato | Limite de tempo, modelo reserva e resposta de reserva com o trecho da base |
+
+No fim, as perguntas da demonstração responderam em poucos segundos com o `gemini-3.5-flash-lite`, citando as fontes. A pergunta fora da base ("Qual a capital da Austrália?") foi recusada corretamente.
+
+### 8. Ajustes pedidos pelo desenvolvedor
+
+- Telefone geral no lugar do celular do suporte técnico.
+- Documentos internos marcados como **dados simulados**, com a nota de projeto acadêmico na área de fontes de cada resposta.
+- Visual do Scuadra Kit (projeto de UX/UI da mesma graduação).
