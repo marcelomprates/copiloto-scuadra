@@ -26,9 +26,8 @@ Equipamento patenteado que fecha as embalagens do sistema Selada com filme. Gara
 
 ## Suporte técnico
 
-Problemas na máquina instalada no cliente são tratados pelo Suporte Técnico:
+Problemas na máquina instalada no cliente são tratados pelo Suporte Técnico, acionado pelo telefone geral da Scuadra:
 
-- Telefone do Suporte Técnico: (11) 93060-1850
-- Formulário de suporte técnico: https://forms.gle/u94wTSzrGyE5JXYW9
+- Telefone geral: (11) 2088-5580
 
 O procedimento interno de atendimento está no POP "Chamado de suporte técnico da seladora".

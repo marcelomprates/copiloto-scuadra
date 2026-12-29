@@ -26,7 +26,7 @@ A IA leu o PDF do enunciado direto da pasta do Marcelo, resumiu os três entreg�
 - O acesso à pasta local funcionou via **MCP** (Model Context Protocol): o assistente lista e lê arquivos do computador do usuário com permissão explícita.
 
 ### 3. Base de conhecimento
-A IA escreveu 11 documentos em markdown separados por área. Para não expor informação interna real, a regra foi: conteúdo público reescrito e conteúdo interno (POPs e políticas) **ilustrativo e marcado como tal** no cabeçalho de cada arquivo.
+A IA escreveu 11 documentos em markdown separados por área. Para não expor informação interna real, a regra foi: conteúdo público reescrito e conteúdo interno (POPs e políticas) com **dados simulados, marcados como tal** no cabeçalho de cada arquivo.
 
 ### 4. Arquitetura e código
 Prompt-base da etapa (resumo): *"Copiloto corporativo da Scuadra em Next.js, com agentes especializados por área, resposta baseada só na base de conhecimento, citando fontes, chave de API só no servidor e modo de demonstração sem chave."*

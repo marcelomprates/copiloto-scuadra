@@ -1,13 +1,13 @@
 ---
 titulo: Fluxo de um pedido personalizado
 agente: comercial
-origem: ilustrativa
-fonte: Documento ilustrativo criado para o projeto acadêmico, baseado nas condições públicas do site. Não é procedimento oficial da Scuadra.
+origem: simulada
+fonte: Dados simulados, criados para o projeto acadêmico, baseado nas condições públicas do site. Não é procedimento oficial da Scuadra.
 ---
 
 # Fluxo de um pedido personalizado
 
-Documento ilustrativo. Descreve as etapas de um pedido personalizado a partir das condições públicas (mínimo de 2.000 unidades e 15 dias de prazo).
+**Dados simulados.** Documento fictício, criado para o projeto acadêmico; não reflete procedimentos reais da Scuadra. Descreve as etapas de um pedido personalizado a partir das condições públicas (mínimo de 2.000 unidades e 15 dias de prazo).
 
 ## Etapas
 

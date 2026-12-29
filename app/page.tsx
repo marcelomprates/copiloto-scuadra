@@ -236,7 +236,7 @@ export default function Home() {
                       {m.fontes.map((f, i) => (
                         <li key={i}>
                           {f.titulo} — <em>{f.secao}</em>
-                          {f.origem === "ilustrativa" && <span className="tag">ilustrativo</span>}
+                          {f.origem === "simulada" && <span className="tag">dados simulados</span>}
                         </li>
                       ))}
                     </ol>

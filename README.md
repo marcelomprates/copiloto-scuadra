@@ -24,7 +24,7 @@ O usuário também pode escolher um agente manualmente. As conversas ficam salva
 A pasta [`kb/`](kb) tem 11 documentos em markdown, divididos pelas quatro áreas:
 
 - **Conteúdo público** (produtos, condições comerciais, prêmios, sustentabilidade) reescrito a partir de [scuadra.com.br](https://www.scuadra.com.br) e [scuadrashop.com.br](https://www.scuadrashop.com.br).
-- **Conteúdo ilustrativo** (POPs, políticas internas): documentos de exemplo criados para este projeto e marcados como `origem: ilustrativa`. **Não são procedimentos oficiais da Scuadra.** Nenhum dado interno ou pessoal foi usado.
+- **Dados simulados** (POPs, políticas internas, fluxo de pedido): documentos fictícios criados para este projeto e marcados como `origem: simulada`; a resposta que usa um deles avisa no final. **Não são procedimentos oficiais da Scuadra.** Nenhum dado interno ou pessoal foi usado.
 
 ## Como funciona
 
@@ -135,7 +135,7 @@ Crie um `.md` em `kb/<area>/` com o cabeçalho:
 ---
 titulo: Nome do documento
 agente: produtos | comercial | operacoes | pessoas
-origem: publica | ilustrativa
+origem: publica | simulada
 fonte: de onde veio
 ---
 ```

@@ -1,13 +1,13 @@
 ---
 titulo: POPs de qualidade, expedição e suporte técnico
 agente: operacoes
-origem: ilustrativa
-fonte: Documento ilustrativo criado para o projeto acadêmico. Não é procedimento oficial da Scuadra.
+origem: simulada
+fonte: Dados simulados, criados para o projeto acadêmico. Não é procedimento oficial da Scuadra.
 ---
 
 # POPs de qualidade, expedição e suporte técnico
 
-Documento ilustrativo de Procedimentos Operacionais Padrão.
+**Dados simulados.** Documento fictício de Procedimentos Operacionais Padrão, criado para o projeto acadêmico; não reflete procedimentos reais da Scuadra.
 
 ## POP-QUA-01 — Análise de não conformidade
 
@@ -29,7 +29,7 @@ Documento ilustrativo de Procedimentos Operacionais Padrão.
 
 ## POP-SUP-01 — Chamado de suporte técnico da seladora
 
-1. Cliente aciona pelo Suporte Técnico (11) 93060-1850 ou pelo formulário de suporte.
+1. Cliente aciona o Suporte Técnico pelo telefone geral (11) 2088-5580.
 2. Registrar: cliente, endereço, número de série da máquina e sintoma (não aquece, filme não corta, selagem fraca, erro no painel).
 3. Primeiro atendimento remoto: confirmar tomada e voltagem, bobina de filme bem encaixada, temperatura configurada e limpeza da resistência.
 4. Se não resolver remotamente, agendar visita técnica em até 2 dias úteis na Grande São Paulo.

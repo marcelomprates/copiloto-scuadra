@@ -1,13 +1,13 @@
 ---
 titulo: Políticas internas — conduta, segurança no trabalho e rotina
 agente: pessoas
-origem: ilustrativa
-fonte: Documento ilustrativo criado para o projeto acadêmico. Não é política oficial da Scuadra.
+origem: simulada
+fonte: Dados simulados, criados para o projeto acadêmico. Não é política oficial da Scuadra.
 ---
 
 # Políticas internas — conduta, segurança no trabalho e rotina
 
-Documento ilustrativo. Em situações reais, sempre confirme com o RH.
+**Dados simulados.** Documento fictício, criado para o projeto acadêmico; não reflete procedimentos reais da Scuadra. Em situações reais, sempre confirme com o RH.
 
 ## Código de conduta (resumo)
 

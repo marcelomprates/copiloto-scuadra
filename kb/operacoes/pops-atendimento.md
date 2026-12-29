@@ -1,13 +1,13 @@
 ---
 titulo: POPs de atendimento — reclamação de cliente e solicitação de amostra
 agente: operacoes
-origem: ilustrativa
-fonte: Documento ilustrativo criado para o projeto acadêmico. Não é procedimento oficial da Scuadra.
+origem: simulada
+fonte: Dados simulados, criados para o projeto acadêmico. Não é procedimento oficial da Scuadra.
 ---
 
 # POPs de atendimento
 
-Documento ilustrativo de Procedimentos Operacionais Padrão (POPs).
+**Dados simulados.** Documento fictício de Procedimentos Operacionais Padrão (POPs), criado para o projeto acadêmico; não reflete procedimentos reais da Scuadra.
 
 ## POP-ATD-01 — Reclamação de cliente (vazamento, avaria, divergência)
 

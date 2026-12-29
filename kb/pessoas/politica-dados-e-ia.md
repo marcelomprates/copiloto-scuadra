@@ -1,13 +1,13 @@
 ---
 titulo: Política de proteção de dados (LGPD) e uso de IA generativa
 agente: pessoas
-origem: ilustrativa
-fonte: Documento ilustrativo criado para o projeto acadêmico, com base na Lei 13.709/2018 (LGPD) e no OWASP Top 10 for LLM Applications. Não é política oficial da Scuadra.
+origem: simulada
+fonte: Dados simulados, criados para o projeto acadêmico, com base na Lei 13.709/2018 (LGPD) e no OWASP Top 10 for LLM Applications. Não é política oficial da Scuadra.
 ---
 
 # Política de proteção de dados (LGPD) e uso de IA generativa
 
-Documento ilustrativo.
+**Dados simulados.** Documento fictício, criado para o projeto acadêmico; não reflete procedimentos reais da Scuadra.
 
 ## Proteção de dados pessoais (LGPD)
 
