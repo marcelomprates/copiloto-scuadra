@@ -41,23 +41,45 @@ export async function complete(req: LlmRequest): Promise<string> {
   throw new Error("MOCK_MODE");
 }
 
+// Modelo principal e reserva: se o principal estiver sobrecarregado (503), sem cota (429) ou indisponível (404),
+// a mesma pergunta vai para o modelo reserva.
+function geminiModels(): string[] {
+  const primary = process.env.GEMINI_MODEL ?? "gemini-3.8-flash";
+  const fallback = process.env.GEMINI_FALLBACK_MODEL ?? "gemini-3.5-flash-lite";
+  return fallback && fallback !== primary ? [primary, fallback] : [primary];
+}
+
 async function gemini(req: LlmRequest): Promise<string> {
-  // Nível de raciocínio baixo: respostas rápidas para perguntas simples (padrão do 3.8 Flash é MEDIUM).
+  let lastError: Error | undefined;
+  for (const model of geminiModels()) {
+    try {
+      return await geminiWithThinking(req, model);
+    } catch (e) {
+      lastError = e as Error;
+      if (!/Gemini (503|429|404|500)/.test(lastError.message)) throw lastError;
+      console.error(`[copiloto] ${model} indisponível, tentando o modelo reserva:`, lastError.message.slice(0, 120));
+    }
+  }
+  throw lastError ?? new Error("Gemini indisponível");
+}
+
+async function geminiWithThinking(req: LlmRequest, model: string): Promise<string> {
+  // Nível de raciocínio baixo: respostas rápidas para perguntas simples.
   const thinkingLevel = (process.env.GEMINI_THINKING ?? "LOW").toUpperCase();
   try {
-    return await geminiCall(req, thinkingLevel === "OFF" ? undefined : thinkingLevel);
+    return await geminiCall(req, model, thinkingLevel === "OFF" ? undefined : thinkingLevel);
   } catch (e) {
-    // Se o modelo escolhido não aceitar o nível de raciocínio, tenta de novo sem ele.
-    if (thinkingLevel !== "OFF" && /thinking/i.test((e as Error).message)) return geminiCall(req, undefined);
+    // Se o modelo não aceitar o nível de raciocínio, tenta de novo sem ele.
+    if (thinkingLevel !== "OFF" && /thinking/i.test((e as Error).message)) return geminiCall(req, model, undefined);
     throw e;
   }
 }
 
-async function geminiCall(req: LlmRequest, thinkingLevel?: string): Promise<string> {
+async function geminiCall(req: LlmRequest, model: string, thinkingLevel?: string): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY não configurada");
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${modelName()}:generateContent`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: "POST",
       signal: AbortSignal.timeout(req.timeoutMs ?? DEFAULT_TIMEOUT_MS),
