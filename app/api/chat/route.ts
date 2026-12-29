@@ -4,6 +4,7 @@ import { isAgentId } from "@/lib/agents.ts";
 import type { Msg } from "@/lib/llm.ts";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 // Limite simples por IP (em memória) para evitar abuso da chave de API — OWASP LLM10 (consumo sem limite)
 const WINDOW_MS = 60_000;

@@ -9,7 +9,11 @@ export type LlmRequest = {
   messages: Msg[];
   json?: boolean;
   maxTokens?: number;
+  timeoutMs?: number;
 };
+
+// Limite de tempo por chamada: se o modelo demorar, a aplicação cai no plano B em vez de travar.
+const DEFAULT_TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_MS ?? 25000);
 
 export function provider(): "gemini" | "anthropic" | "mock" {
   const p = (process.env.LLM_PROVIDER ?? "").toLowerCase();
@@ -38,12 +42,25 @@ export async function complete(req: LlmRequest): Promise<string> {
 }
 
 async function gemini(req: LlmRequest): Promise<string> {
+  // Nível de raciocínio baixo: respostas rápidas para perguntas simples (padrão do 3.8 Flash é MEDIUM).
+  const thinkingLevel = (process.env.GEMINI_THINKING ?? "LOW").toUpperCase();
+  try {
+    return await geminiCall(req, thinkingLevel === "OFF" ? undefined : thinkingLevel);
+  } catch (e) {
+    // Se o modelo escolhido não aceitar o nível de raciocínio, tenta de novo sem ele.
+    if (thinkingLevel !== "OFF" && /thinking/i.test((e as Error).message)) return geminiCall(req, undefined);
+    throw e;
+  }
+}
+
+async function geminiCall(req: LlmRequest, thinkingLevel?: string): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY não configurada");
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${modelName()}:generateContent`,
     {
       method: "POST",
+      signal: AbortSignal.timeout(req.timeoutMs ?? DEFAULT_TIMEOUT_MS),
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: req.system }] },
@@ -53,16 +70,19 @@ async function gemini(req: LlmRequest): Promise<string> {
         })),
         generationConfig: {
           temperature: req.json ? 0 : 0.3,
-          maxOutputTokens: req.maxTokens ?? 1024,
+          maxOutputTokens: Math.max(req.maxTokens ?? 1024, 2048),
           ...(req.json ? { responseMimeType: "application/json" } : {}),
+          ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}),
         },
       }),
     }
   );
   if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const data = await res.json();
-  const text = data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
-  if (!text) throw new Error("Resposta vazia do Gemini");
+  const cand = data?.candidates?.[0];
+  const text = cand?.content?.parts?.map((p: { text?: string; thought?: boolean }) => (p.thought ? "" : p.text ?? "")).join("") ?? "";
+  if (!text) throw new Error(`Resposta vazia do Gemini (finishReason: ${cand?.finishReason ?? "?"})`);
+  if (cand?.finishReason === "MAX_TOKENS") throw new Error("Resposta do Gemini cortada (MAX_TOKENS)");
   return text;
 }
 
@@ -71,6 +91,7 @@ async function anthropic(req: LlmRequest): Promise<string> {
   if (!key) throw new Error("ANTHROPIC_API_KEY não configurada");
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
+    signal: AbortSignal.timeout(req.timeoutMs ?? DEFAULT_TIMEOUT_MS),
     headers: {
       "Content-Type": "application/json",
       "x-api-key": key,

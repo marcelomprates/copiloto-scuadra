@@ -31,14 +31,15 @@ export async function route(pergunta: string, historico: Msg[]): Promise<Copilot
         system: ROUTER_SYSTEM,
         json: true,
         maxTokens: 120,
+        timeoutMs: 10000,
         messages: [{ role: "user", content: `${contexto ? `Conversa recente:\n${contexto}\n\n` : ""}Pergunta atual: """${pergunta}"""` }],
       });
       const parsed = JSON.parse(raw.replace(/^```json|```$/g, "").trim());
       if (isAgentId(parsed.agente)) {
         return { agente: parsed.agente, modo: "automatico", metodo: "llm", motivo: String(parsed.motivo ?? "").slice(0, 200) };
       }
-    } catch {
-      // cai no roteamento lexical
+    } catch (e) {
+      console.error("[copiloto] roteador por LLM falhou, usando o lexical:", (e as Error).message);
     }
   }
   const scores = scoreByAgent(pergunta);
@@ -109,7 +110,15 @@ export async function ask(params: { pergunta: string; historico: Msg[]; agenteFi
         content: `<base_de_conhecimento>\n${contexto}\n</base_de_conhecimento>\n\nPergunta do colaborador: ${pergunta}`,
       },
     ];
-    resposta = await complete({ system: buildSystem(rota.agente), messages, maxTokens: 900 });
+    try {
+      resposta = await complete({ system: buildSystem(rota.agente), messages, maxTokens: 900 });
+    } catch (e) {
+      // Plano B: o modelo não respondeu a tempo; mostra o trecho mais relevante em vez de deixar o usuário sem resposta.
+      console.error("[copiloto] geração falhou, mostrando o trecho da base:", (e as Error).message);
+      resposta = hits.length
+        ? `_A IA não respondeu a tempo. Trecho mais relevante da base:_\n\n**${hits[0].titulo} — ${hits[0].secao}** [1]\n\n${hits[0].texto}`
+        : "A IA não respondeu a tempo e não encontrei essa informação na base. Tente de novo em instantes.";
+    }
   }
 
   return {
